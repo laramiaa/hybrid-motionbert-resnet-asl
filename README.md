@@ -39,3 +39,64 @@ Arbitrary-Hands-3D-Reconstruction-main/
 ├── dataset_images/           # Rendered 224x224 hand images for ResNet evaluation
 ├── results/                       # Output metrics (.csv) and confusion matrices (.png)
 └── Git/     # Name of the folder containing the code. Training, preprocessing, and evaluation scripts
+
+```
+
+> **Setup Tip:** Clone or place this repository as the `Git/` folder directly inside `Arbitrary-Hands-3D-Reconstruction-main/` so that all relative paths work out of the box.
+
+## Usage
+
+Run the scripts from inside the `Git/` directory. (Enclose filenames in quotes `""` because they contain parentheses and spaces.)
+
+### 1. Preprocessing (Optional: from raw videos)
+1. **Collect Videos:**
+   ```bash
+   python "(0)Collect_video.py"
+   ```
+2. **3D Hand Reconstruction (ACR environment):** Extract frames and generate `.pkl` files in `acr_output/`.
+   ```bash
+   python "(1)video_to_pkl_ACR.py"
+   ```
+3. **Mesh Export (manopth + Open3D environment):** Convert `.pkl` files to left/right `.obj` hand meshes.
+   ```bash
+   python "(2)left_and_right_hand_obj_from_pkl_manopth.py"
+   ```
+4. **Multi-View Rendering (PyVista / manopth environment):** Render 11 azimuth views (224×224) into `dataset_images/`.
+   ```bash
+   python "(3)render_left_and_right_for_train_manopth.py"
+   ```
+5. **48-Point Skeletal Feature Extraction:** Generate `.npy` sequences in `MotionBERT_Data_48Points/`.
+   ```bash
+   python "(4)npy_48_manopth.py"
+   ```
+
+### 2. Training
+* **Train MotionBERT (40-class baseline):**
+  ```bash
+  python "(Motionbert)classifying_each.py"
+  ```
+* **Train Pairwise / Group ResNet50 Classifiers:**
+  ```bash
+  python "(Resnet)train_each_Resnet50 (!).py"
+  ```
+
+### 3. Evaluation & Inference
+* **Evaluate Baseline MotionBERT:**
+  ```bash
+  python "(Motionbert)classifying_each_evaluate.py"
+  ```
+* **Evaluate Hybrid System (MotionBERT + Pairwise ResNet50):** Outputs metrics (`.csv`) and confusion matrices (`.png`) to `results/`.
+  ```bash
+  python "(Resnet)result_boot_withResnet.py"
+  ```
+* **Main / Demo Script:**
+  ```bash
+  python main.py
+  ```
+
+## Acknowledgements
+
+This work builds upon the following open-source projects:
+- [MotionBERT](https://github.com/Walter0807/MotionBERT)
+- [Arbitrary-Hands-3D-Reconstruction (ACR)](https://github.com/ZhengdiYu/Arbitrary-Hands-3D-Reconstruction)
+- [manopth](https://github.com/hassony2/manopth)
