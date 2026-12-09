@@ -42,13 +42,17 @@ Arbitrary-Hands-3D-Reconstruction-main/
 
 ```
 
-> **Setup Tip:** Clone or place this repository as the `Git/` folder directly inside `Arbitrary-Hands-3D-Reconstruction-main/` so that all relative paths work out of the box.
+> **Setup Tip:**
+> 1. Clone or place this repository as the `Git/` folder directly inside `Arbitrary-Hands-3D-Reconstruction-main/` so that all relative paths work out of the box.
+> 2. **Important:** Replace the original `Arbitrary-Hands-3D-Reconstruction-main/acr/main.py` with the `main.py` provided in this repository before running ACR preprocessing.
 
 ## Usage
 
 Run the scripts from inside the `Git/` directory. (Enclose filenames in quotes `""` because they contain parentheses and spaces.)
 
 ### 1. Preprocessing (Optional: from raw videos)
+> Make sure you have replaced `acr/main.py` with the `main.py` from this repository first.
+
 1. **Collect Videos:**
    ```bash
    python "(0)Collect_video.py"
@@ -80,7 +84,7 @@ Run the scripts from inside the `Git/` directory. (Enclose filenames in quotes `
   python "(Resnet)train_each_Resnet50 (!).py"
   ```
 
-### 3. Evaluation & Inference
+### 3. Evaluation
 * **Evaluate Baseline MotionBERT:**
   ```bash
   python "(Motionbert)classifying_each_evaluate.py"
@@ -88,10 +92,6 @@ Run the scripts from inside the `Git/` directory. (Enclose filenames in quotes `
 * **Evaluate Hybrid System (MotionBERT + Pairwise ResNet50):** Outputs metrics (`.csv`) and confusion matrices (`.png`) to `results/`.
   ```bash
   python "(Resnet)result_boot_withResnet.py"
-  ```
-* **Main / Demo Script:**
-  ```bash
-  python main.py
   ```
 
 ## Acknowledgements
